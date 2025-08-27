@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>114 Surah Al-Quran</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .search-focus:focus {
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-['Inter']">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-8 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <!-- Mathnology Logo -->
+            <div class="mb-6">
+                <img src="https://raw.githubusercontent.com/mathnology/Penelitian-Relevan/refs/heads/main/gif%20mathnology.gif" 
+                     alt="Mathnology Logo" 
+                     class="mx-auto h-16 w-auto object-contain"
+                     onerror="this.style.display='none';">
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-2">📖 سُوَرُ الْقُرْآنِ</h1>
+            <h2 class="text-2xl md:text-3xl font-semibold mb-4">114 Surah Al-Quran</h2>
+            <p class="text-lg opacity-90 max-w-2xl mx-auto">Pelajari nama-nama surah dalam Al-Quran dengan makna dan informasinya</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <div class="max-w-6xl mx-auto px-4 py-6">
+        <div class="bg-white rounded-xl shadow-lg p-4">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button id="showAllBtn" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-semibold transition-colors">
+                    📖 Semua Surah
+                </button>
+                <button id="showQuizBtn" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-colors">
+                    🧠 Kuis
+                </button>
+                <button id="showFlashcardBtn" class="px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold transition-colors">
+                    📚 Flashcard
+                </button>
+                <button id="showOrderBtn" class="px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-lg font-semibold transition-colors">
+                    🔢 Urutan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Surahs Section -->
+    <div id="allSurahsSection" class="max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <div class="flex flex-col md:flex-row gap-4 items-center">
+                <div class="flex-1 relative">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Cari nama surah atau artinya..." 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none search-focus transition-all"
+                    >
+                    <svg class="absolute right-3 top-3.5 h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <button 
+                    id="clearSearch" 
+                    class="px-6 py-3 bg-gray-500 hover:bg-gray-600 text-white rounded-lg transition-colors"
+                >
+                    Reset
+                </button>
+            </div>
+            <div class="mt-4 text-center">
+                <span id="resultCount" class="text-gray-600 font-medium">Menampilkan 114 surah</span>
+            </div>
+        </div>
+
+        <!-- Surahs Grid -->
+        <div id="surahsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Surahs will be populated by JavaScript -->
+        </div>
+
+        <!-- No Results -->
+        <div id="noResults" class="hidden text-center py-12">
+            <div class="text-gray-400 text-6xl mb-4">🔍</div>
+            <h3 class="text-xl font-semibold text-gray-600 mb-2">Tidak ditemukan</h3>
+            <p class="text-gray-500">Coba kata kunci yang berbeda</p>
+        </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="quizSection" class="hidden max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">🧠 Kuis Surah Al-Quran</h2>
+                <p class="text-gray-600">Uji pengetahuan Anda tentang 114 surah Al-Quran</p>
+            </div>
+            
+            <div id="quizStats" class="flex justify-center gap-8 mb-6">
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-green-600" id="correctCount">0</div>
+                    <div class="text-sm text-gray-600">Benar</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-red-600" id="wrongCount">0</div>
+                    <div class="text-sm text-gray-600">Salah</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-blue-600" id="totalQuestions">0</div>
+                    <div class="text-sm text-gray-600">Total</div>
+                </div>
+            </div>
+
+            <div id="quizCard" class="bg-gray-50 rounded-lg p-6 mb-6">
+                <div class="text-center">
+                    <div id="questionNumber" class="text-sm font-semibold text-blue-600 mb-4">Pertanyaan 1</div>
+                    <div id="questionText" class="text-xl font-semibold text-gray-800 mb-6">Apa arti dari سُورَةُ الْفَاتِحَةِ?</div>
+                    <div id="quizOptions" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <!-- Options will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-4">
+                <button id="nextQuizBtn" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    Soal Berikutnya
+                </button>
+                <button id="resetQuizBtn" class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-semibold transition-colors">
+                    Reset Kuis
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flashcard Section -->
+    <div id="flashcardSection" class="hidden max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">📚 Flashcard Surah Al-Quran</h2>
+                <p class="text-gray-600">Belajar dengan kartu flashcard interaktif</p>
+            </div>
+
+            <div class="text-center mb-6">
+                <span id="flashcardProgress" class="text-gray-600 font-medium">1 dari 114</span>
+            </div>
+
+            <div id="flashcard" class="bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl p-8 mb-6 text-white cursor-pointer transform transition-transform hover:scale-105 min-h-[300px] flex items-center justify-center">
+                <div class="text-center">
+                    <div id="flashcardContent" class="text-4xl font-bold arabic-text">سُورَةُ الْفَاتِحَةِ</div>
+                    <div class="mt-4 text-sm opacity-75">Klik untuk melihat jawaban</div>
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-4">
+                <button id="prevFlashcardBtn" class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-semibold transition-colors">
+                    ← Sebelumnya
+                </button>
+                <button id="shuffleFlashcardBtn" class="px-6 py-3 bg-yellow-600 hover:bg-yellow-700 text-white rounded-lg font-semibold transition-colors">
+                    🔀 Acak
+                </button>
+                <button id="nextFlashcardBtn" class="px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold transition-colors">
+                    Berikutnya →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Practice Section -->
+    <div id="orderSection" class="hidden max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">🔢 Latihan Urutan Surah</h2>
+                <p class="text-gray-600">Belajar mengingat urutan 114 surah Al-Quran</p>
+            </div>
+
+            <div class="flex justify-center gap-4 mb-6">
+                <button id="orderModeSequence" class="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg font-semibold transition-colors">
+                    📖 Urutan Berurutan
+                </button>
+                <button id="orderModeQuiz" class="px-4 py-2 bg-gray-400 hover:bg-gray-500 text-white rounded-lg font-semibold transition-colors">
+                    🎯 Kuis Urutan
+                </button>
+            </div>
+
+            <!-- Sequential Mode -->
+            <div id="sequentialMode" class="mb-6">
+                <div class="text-center mb-4">
+                    <span id="sequenceProgress" class="text-gray-600 font-medium">1 dari 114</span>
+                </div>
+
+                <div class="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl p-8 mb-6 text-white min-h-[350px] flex items-center justify-center">
+                    <div class="text-center">
+                        <div class="text-6xl font-bold mb-4" id="sequenceNumber">1</div>
+                        <div class="text-4xl font-bold arabic-text mb-4" id="sequenceArabic">سُورَةُ الْفَاتِحَةِ</div>
+                        <div class="text-2xl font-semibold mb-2" id="sequenceLatin">Al-Fatihah</div>
+                        <div class="text-lg mb-2" id="sequenceMeaning">Pembukaan</div>
+                        <div class="text-sm opacity-90" id="sequenceInfo">Makkiyah • 7 ayat</div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4">
+                    <button id="prevSequenceBtn" class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-semibold transition-colors">
+                        ← Sebelumnya
+                    </button>
+                    <button id="autoPlayBtn" class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg font-semibold transition-colors">
+                        ▶️ Auto Play
+                    </button>
+                    <button id="nextSequenceBtn" class="px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-lg font-semibold transition-colors">
+                        Berikutnya →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Order Quiz Mode -->
+            <div id="orderQuizMode" class="hidden mb-6">
+                <div id="orderQuizStats" class="flex justify-center gap-8 mb-6">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-green-600" id="orderCorrectCount">0</div>
+                        <div class="text-sm text-gray-600">Benar</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-red-600" id="orderWrongCount">0</div>
+                        <div class="text-sm text-gray-600">Salah</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-blue-600" id="orderTotalQuestions">0</div>
+                        <div class="text-sm text-gray-600">Total</div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                    <div class="text-center">
+                        <div id="orderQuestionNumber" class="text-sm font-semibold text-orange-600 mb-4">Pertanyaan 1</div>
+                        <div id="orderQuestionText" class="text-xl font-semibold text-gray-800 mb-6">Apa surah urutan ke-1 dalam Al-Quran?</div>
+                        <div id="orderQuizOptions" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <!-- Options will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4">
+                    <button id="nextOrderQuizBtn" class="px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-lg font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        Soal Berikutnya
+                    </button>
+                    <button id="resetOrderQuizBtn" class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-semibold transition-colors">
+                        Reset Kuis
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 px-4 mt-12">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-gray-300 mb-4">
+                "Dan sesungguhnya Kami telah memberikan kepadamu tujuh ayat yang dibaca berulang-ulang dan Al-Quran yang agung" 
+                <br><span class="text-sm">(QS. Al-Hijr: 87)</span>
+            </p>
+            <div class="border-t border-gray-600 pt-4">
+                <p class="text-gray-400 text-sm">© 2025 Mathnology</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const surahs = [
+            { no: 1, arabic: "سُورَةُ الْفَاتِحَةِ", latin: "Al-Fatihah", meaning: "Pembukaan", type: "Makkiyah", verses: 7 },
+            { no: 2, arabic: "سُورَةُ الْبَقَرَةِ", latin: "Al-Baqarah", meaning: "Sapi Betina", type: "Madaniyah", verses: 286 },
+            { no: 3, arabic: "سُورَةُ آلِ عِمْرَانَ", latin: "Ali 'Imran", meaning: "Keluarga Imran", type: "Madaniyah", verses: 200 },
+            { no: 4, arabic: "سُورَةُ النِّسَاءِ", latin: "An-Nisa'", meaning: "Wanita", type: "Madaniyah", verses: 176 },
+            { no: 5, arabic: "سُورَةُ الْمَائِدَةِ", latin: "Al-Ma'idah", meaning: "Hidangan", type: "Madaniyah", verses: 120 },
+            { no: 6, arabic: "سُورَةُ الْأَنْعَامِ", latin: "Al-An'am", meaning: "Binatang Ternak", type: "Makkiyah", verses: 165 },
+            { no: 7, arabic: "سُورَةُ الْأَعْرَافِ", latin: "Al-A'raf", meaning: "Tempat Tinggi", type: "Makkiyah", verses: 206 },
+            { no: 8, arabic: "سُورَةُ الْأَنْفَالِ", latin: "Al-Anfal", meaning: "Harta Rampasan Perang", type: "Madaniyah", verses: 75 },
+            { no: 9, arabic: "سُورَةُ التَّوْبَةِ", latin: "At-Taubah", meaning: "Pengampunan", type: "Madaniyah", verses: 129 },
+            { no: 10, arabic: "سُورَةُ يُونُسَ", latin: "Yunus", meaning: "Yunus", type: "Makkiyah", verses: 109 },
+            { no: 11, arabic: "سُورَةُ هُودٍ", latin: "Hud", meaning: "Hud", type: "Makkiyah", verses: 123 },
+            { no: 12, arabic: "سُورَةُ يُوسُفَ", latin: "Yusuf", meaning: "Yusuf", type: "Makkiyah", verses: 111 },
+            { no: 13, arabic: "سُورَةُ الرَّعْدِ", latin: "Ar-Ra'd", meaning: "Guruh", type: "Madaniyah", verses: 43 },
+            { no: 14, arabic: "سُورَةُ إِبْرَاهِيمَ", latin: "Ibrahim", meaning: "Ibrahim", type: "Makkiyah", verses: 52 },
+            { no: 15, arabic: "سُورَةُ الْحِجْرِ", latin: "Al-Hijr", meaning: "Hijr", type: "Makkiyah", verses: 99 },
+            { no: 16, arabic: "سُورَةُ النَّحْلِ", latin: "An-Nahl", meaning: "Lebah", type: "Makkiyah", verses: 128 },
+            { no: 17, arabic: "سُورَةُ الْإِسْرَاءِ", latin: "Al-Isra'", meaning: "Perjalanan Malam", type: "Makkiyah", verses: 111 },
+            { no: 18, arabic: "سُورَةُ الْكَهْفِ", latin: "Al-Kahf", meaning: "Gua", type: "Makkiyah", verses: 110 },
+            { no: 19, arabic: "سُورَةُ مَرْيَمَ", latin: "Maryam", meaning: "Maryam", type: "Makkiyah", verses: 98 },
+            { no: 20, arabic: "سُورَةُ طه", latin: "Taha", meaning: "Taha", type: "Makkiyah", verses: 135 },
+            { no: 21, arabic: "سُورَةُ الْأَنْبِيَاءِ", latin: "Al-Anbiya'", meaning: "Para Nabi", type: "Makkiyah", verses: 112 },
+            { no: 22, arabic: "سُورَةُ الْحَجِّ", latin: "Al-Hajj", meaning: "Haji", type: "Madaniyah", verses: 78 },
+            { no: 23, arabic: "سُورَةُ الْمُؤْمِنُونَ", latin: "Al-Mu'minun", meaning: "Orang-orang Mukmin", type: "Makkiyah", verses: 118 },
+            { no: 24, arabic: "سُورَةُ النُّورِ", latin: "An-Nur", meaning: "Cahaya", type: "Madaniyah", verses: 64 },
+            { no: 25, arabic: "سُورَةُ الْفُرْقَانِ", latin: "Al-Furqan", meaning: "Pembeda", type: "Makkiyah", verses: 77 },
+            { no: 26, arabic: "سُورَةُ الشُّعَرَاءِ", latin: "Asy-Syu'ara'", meaning: "Para Penyair", type: "Makkiyah", verses: 227 },
+            { no: 27, arabic: "سُورَةُ النَّمْلِ", latin: "An-Naml", meaning: "Semut", type: "Makkiyah", verses: 93 },
+            { no: 28, arabic: "سُورَةُ الْقَصَصِ", latin: "Al-Qasas", meaning: "Cerita-cerita", type: "Makkiyah", verses: 88 },
+            { no: 29, arabic: "سُورَةُ الْعَنْكَبُوتِ", latin: "Al-'Ankabut", meaning: "Laba-laba", type: "Makkiyah", verses: 69 },
+            { no: 30, arabic: "سُورَةُ الرُّومِ", latin: "Ar-Rum", meaning: "Romawi", type: "Makkiyah", verses: 60 },
+            { no: 31, arabic: "سُورَةُ لُقْمَانَ", latin: "Luqman", meaning: "Luqman", type: "Makkiyah", verses: 34 },
+            { no: 32, arabic: "سُورَةُ السَّجْدَةِ", latin: "As-Sajdah", meaning: "Sajdah", type: "Makkiyah", verses: 30 },
+            { no: 33, arabic: "سُورَةُ الْأَحْزَابِ", latin: "Al-Ahzab", meaning: "Golongan-golongan", type: "Madaniyah", verses: 73 },
+            { no: 34, arabic: "سُورَةُ سَبَأٍ", latin: "Saba'", meaning: "Saba'", type: "Makkiyah", verses: 54 },
+            { no: 35, arabic: "سُورَةُ فَاطِرٍ", latin: "Fatir", meaning: "Pencipta", type: "Makkiyah", verses: 45 },
+            { no: 36, arabic: "سُورَةُ يس", latin: "Yasin", meaning: "Yasin", type: "Makkiyah", verses: 83 },
+            { no: 37, arabic: "سُورَةُ الصَّافَّاتِ", latin: "As-Saffat", meaning: "Barisan-barisan", type: "Makkiyah", verses: 182 },
+            { no: 38, arabic: "سُورَةُ ص", latin: "Sad", meaning: "Sad", type: "Makkiyah", verses: 88 },
+            { no: 39, arabic: "سُورَةُ الزُّمَرِ", latin: "Az-Zumar", meaning: "Rombongan-rombongan", type: "Makkiyah", verses: 75 },
+            { no: 40, arabic: "سُورَةُ غَافِرٍ", latin: "Ghafir", meaning: "Yang Mengampuni", type: "Makkiyah", verses: 85 },
+            { no: 41, arabic: "سُورَةُ فُصِّلَتْ", latin: "Fussilat", meaning: "Yang Dijelaskan", type: "Makkiyah", verses: 54 },
+            { no: 42, arabic: "سُورَةُ الشُّورَى", latin: "Asy-Syura", meaning: "Musyawarah", type: "Makkiyah", verses: 53 },
+            { no: 43, arabic: "سُورَةُ الزُّخْرُفِ", latin: "Az-Zukhruf", meaning: "Perhiasan", type: "Makkiyah", verses: 89 },
+            { no: 44, arabic: "سُورَةُ الدُّخَانِ", latin: "Ad-Dukhan", meaning: "Kabut", type: "Makkiyah", verses: 59 },
+            { no: 45, arabic: "سُورَةُ الْجَاثِيَةِ", latin: "Al-Jatsiyah", meaning: "Yang Berlutut", type: "Makkiyah", verses: 37 },
+            { no: 46, arabic: "سُورَةُ الْأَحْقَافِ", latin: "Al-Ahqaf", meaning: "Bukit-bukit Pasir", type: "Makkiyah", verses: 35 },
+            { no: 47, arabic: "سُورَةُ مُحَمَّدٍ", latin: "Muhammad", meaning: "Muhammad", type: "Madaniyah", verses: 38 },
+            { no: 48, arabic: "سُورَةُ الْفَتْحِ", latin: "Al-Fath", meaning: "Kemenangan", type: "Madaniyah", verses: 29 },
+            { no: 49, arabic: "سُورَةُ الْحُجُرَاتِ", latin: "Al-Hujurat", meaning: "Kamar-kamar", type: "Madaniyah", verses: 18 },
+            { no: 50, arabic: "سُورَةُ ق", latin: "Qaf", meaning: "Qaf", type: "Makkiyah", verses: 45 },
+            { no: 51, arabic: "سُورَةُ الذَّارِيَاتِ", latin: "Adz-Dzariyat", meaning: "Angin yang Menerbangkan", type: "Makkiyah", verses: 60 },
+            { no: 52, arabic: "سُورَةُ الطُّورِ", latin: "At-Tur", meaning: "Bukit", type: "Makkiyah", verses: 49 },
+            { no: 53, arabic: "سُورَةُ النَّجْمِ", latin: "An-Najm", meaning: "Bintang", type: "Makkiyah", verses: 62 },
+            { no: 54, arabic: "سُورَةُ الْقَمَرِ", latin: "Al-Qamar", meaning: "Bulan", type: "Makkiyah", verses: 55 },
+            { no: 55, arabic: "سُورَةُ الرَّحْمَنِ", latin: "Ar-Rahman", meaning: "Yang Maha Pengasih", type: "Madaniyah", verses: 78 },
+            { no: 56, arabic: "سُورَةُ الْوَاقِعَةِ", latin: "Al-Waqi'ah", meaning: "Hari Kiamat", type: "Makkiyah", verses: 96 },
+            { no: 57, arabic: "سُورَةُ الْحَدِيدِ", latin: "Al-Hadid", meaning: "Besi", type: "Madaniyah", verses: 29 },
+            { no: 58, arabic: "سُورَةُ الْمُجَادِلَةِ", latin: "Al-Mujadilah", meaning: "Wanita yang Berdebat", type: "Madaniyah", verses: 22 },
+            { no: 59, arabic: "سُورَةُ الْحَشْرِ", latin: "Al-Hasyr", meaning: "Pengusiran", type: "Madaniyah", verses: 24 },
+            { no: 60, arabic: "سُورَةُ الْمُمْتَحَنَةِ", latin: "Al-Mumtahanah", meaning: "Wanita yang Diuji", type: "Madaniyah", verses: 13 },
+            { no: 61, arabic: "سُورَةُ الصَّفِّ", latin: "As-Saff", meaning: "Barisan", type: "Madaniyah", verses: 14 },
+            { no: 62, arabic: "سُورَةُ الْجُمُعَةِ", latin: "Al-Jumu'ah", meaning: "Hari Jumat", type: "Madaniyah", verses: 11 },
+            { no: 63, arabic: "سُورَةُ الْمُنَافِقُونَ", latin: "Al-Munafiqun", meaning: "Orang-orang Munafik", type: "Madaniyah", verses: 11 },
+            { no: 64, arabic: "سُورَةُ التَّغَابُنِ", latin: "At-Taghabun", meaning: "Hari Saling Menipu", type: "Madaniyah", verses: 18 },
+            { no: 65, arabic: "سُورَةُ الطَّلَاقِ", latin: "At-Talaq", meaning: "Talak", type: "Madaniyah", verses: 12 },
+            { no: 66, arabic: "سُورَةُ التَّحْرِيمِ", latin: "At-Tahrim", meaning: "Pengharaman", type: "Madaniyah", verses: 12 },
+            { no: 67, arabic: "سُورَةُ الْمُلْكِ", latin: "Al-Mulk", meaning: "Kerajaan", type: "Makkiyah", verses: 30 },
+            { no: 68, arabic: "سُورَةُ الْقَلَمِ", latin: "Al-Qalam", meaning: "Pena", type: "Makkiyah", verses: 52 },
+            { no: 69, arabic: "سُورَةُ الْحَاقَّةِ", latin: "Al-Haqqah", meaning: "Hari Kiamat", type: "Makkiyah", verses: 52 },
+            { no: 70, arabic: "سُورَةُ الْمَعَارِجِ", latin: "Al-Ma'arij", meaning: "Tempat Naik", type: "Makkiyah", verses: 44 },
+            { no: 71, arabic: "سُورَةُ نُوحٍ", latin: "Nuh", meaning: "Nuh", type: "Makkiyah", verses: 28 },
+            { no: 72, arabic: "سُورَةُ الْجِنِّ", latin: "Al-Jinn", meaning: "Jin", type: "Makkiyah", verses: 28 },
+            { no: 73, arabic: "سُورَةُ الْمُزَّمِّلِ", latin: "Al-Muzzammil", meaning: "Orang yang Berselimut", type: "Makkiyah", verses: 20 },
+            { no: 74, arabic: "سُورَةُ الْمُدَّثِّرِ", latin: "Al-Muddatstsir", meaning: "Orang yang Berkemul", type: "Makkiyah", verses: 56 },
+            { no: 75, arabic: "سُورَةُ الْقِيَامَةِ", latin: "Al-Qiyamah", meaning: "Hari Kiamat", type: "Makkiyah", verses: 40 },
+            { no: 76, arabic: "سُورَةُ الْإِنْسَانِ", latin: "Al-Insan", meaning: "Manusia", type: "Madaniyah", verses: 31 },
+            { no: 77, arabic: "سُورَةُ الْمُرْسَلَاتِ", latin: "Al-Mursalat", meaning: "Malaikat yang Diutus", type: "Makkiyah", verses: 50 },
+            { no: 78, arabic: "سُورَةُ النَّبَإِ", latin: "An-Naba'", meaning: "Berita Besar", type: "Makkiyah", verses: 40 },
+            { no: 79, arabic: "سُورَةُ النَّازِعَاتِ", latin: "An-Nazi'at", meaning: "Malaikat yang Mencabut", type: "Makkiyah", verses: 46 },
+            { no: 80, arabic: "سُورَةُ عَبَسَ", latin: "Abasa", meaning: "Dia Bermuka Masam", type: "Makkiyah", verses: 42 },
+            { no: 81, arabic: "سُورَةُ التَّكْوِيرِ", latin: "At-Takwir", meaning: "Menggulung", type: "Makkiyah", verses: 29 },
+            { no: 82, arabic: "سُورَةُ الِانْفِطَارِ", latin: "Al-Infitar", meaning: "Terbelah", type: "Makkiyah", verses: 19 },
+            { no: 83, arabic: "سُورَةُ الْمُطَفِّفِينَ", latin: "Al-Mutaffifin", meaning: "Orang yang Curang", type: "Makkiyah", verses: 36 },
+            { no: 84, arabic: "سُورَةُ الِانْشِقَاقِ", latin: "Al-Insyiqaq", meaning: "Terbelah", type: "Makkiyah", verses: 25 },
+            { no: 85, arabic: "سُورَةُ الْبُرُوجِ", latin: "Al-Buruj", meaning: "Gugusan Bintang", type: "Makkiyah", verses: 22 },
+            { no: 86, arabic: "سُورَةُ الطَّارِقِ", latin: "At-Tariq", meaning: "Yang Datang di Malam Hari", type: "Makkiyah", verses: 17 },
+            { no: 87, arabic: "سُورَةُ الْأَعْلَى", latin: "Al-A'la", meaning: "Yang Paling Tinggi", type: "Makkiyah", verses: 19 },
+            { no: 88, arabic: "سُورَةُ الْغَاشِيَةِ", latin: "Al-Ghasyiyah", meaning: "Hari Pembalasan", type: "Makkiyah", verses: 26 },
+            { no: 89, arabic: "سُورَةُ الْفَجْرِ", latin: "Al-Fajr", meaning: "Fajar", type: "Makkiyah", verses: 30 },
+            { no: 90, arabic: "سُورَةُ الْبَلَدِ", latin: "Al-Balad", meaning: "Negeri", type: "Makkiyah", verses: 20 },
+            { no: 91, arabic: "سُورَةُ الشَّمْسِ", latin: "Asy-Syams", meaning: "Matahari", type: "Makkiyah", verses: 15 },
+            { no: 92, arabic: "سُورَةُ اللَّيْلِ", latin: "Al-Lail", meaning: "Malam", type: "Makkiyah", verses: 21 },
+            { no: 93, arabic: "سُورَةُ الضُّحَى", latin: "Ad-Duha", meaning: "Waktu Duha", type: "Makkiyah", verses: 11 },
+            { no: 94, arabic: "سُورَةُ الشَّرْحِ", latin: "Asy-Syarh", meaning: "Kelapangan", type: "Makkiyah", verses: 8 },
+            { no: 95, arabic: "سُورَةُ التِّينِ", latin: "At-Tin", meaning: "Buah Tin", type: "Makkiyah", verses: 8 },
+            { no: 96, arabic: "سُورَةُ الْعَلَقِ", latin: "Al-'Alaq", meaning: "Segumpal Darah", type: "Makkiyah", verses: 19 },
+            { no: 97, arabic: "سُورَةُ الْقَدْرِ", latin: "Al-Qadr", meaning: "Kemuliaan", type: "Makkiyah", verses: 5 },
+            { no: 98, arabic: "سُورَةُ الْبَيِّنَةِ", latin: "Al-Bayyinah", meaning: "Bukti yang Nyata", type: "Madaniyah", verses: 8 },
+            { no: 99, arabic: "سُورَةُ الزَّلْزَلَةِ", latin: "Az-Zalzalah", meaning: "Guncangan", type: "Madaniyah", verses: 8 },
+            { no: 100, arabic: "سُورَةُ الْعَادِيَاتِ", latin: "Al-'Adiyat", meaning: "Kuda Perang", type: "Makkiyah", verses: 11 },
+            { no: 101, arabic: "سُورَةُ الْقَارِعَةِ", latin: "Al-Qari'ah", meaning: "Hari Kiamat", type: "Makkiyah", verses: 11 },
+            { no: 102, arabic: "سُورَةُ التَّكَاثُرِ", latin: "At-Takatsur", meaning: "Bermegah-megahan", type: "Makkiyah", verses: 8 },
+            { no: 103, arabic: "سُورَةُ الْعَصْرِ", latin: "Al-'Asr", meaning: "Masa", type: "Makkiyah", verses: 3 },
+            { no: 104, arabic: "سُورَةُ الْهُمَزَةِ", latin: "Al-Humazah", meaning: "Pengumpat", type: "Makkiyah", verses: 9 },
+            { no: 105, arabic: "سُورَةُ الْفِيلِ", latin: "Al-Fil", meaning: "Gajah", type: "Makkiyah", verses: 5 },
+            { no: 106, arabic: "سُورَةُ قُرَيْشٍ", latin: "Quraisy", meaning: "Suku Quraisy", type: "Makkiyah", verses: 4 },
+            { no: 107, arabic: "سُورَةُ الْمَاعُونِ", latin: "Al-Ma'un", meaning: "Barang Berguna", type: "Makkiyah", verses: 7 },
+            { no: 108, arabic: "سُورَةُ الْكَوْثَرِ", latin: "Al-Kautsar", meaning: "Nikmat yang Banyak", type: "Makkiyah", verses: 3 },
+            { no: 109, arabic: "سُورَةُ الْكَافِرُونَ", latin: "Al-Kafirun", meaning: "Orang-orang Kafir", type: "Makkiyah", verses: 6 },
+            { no: 110, arabic: "سُورَةُ النَّصْرِ", latin: "An-Nasr", meaning: "Pertolongan", type: "Madaniyah", verses: 3 },
+            { no: 111, arabic: "سُورَةُ الْمَسَدِ", latin: "Al-Masad", meaning: "Sabut", type: "Makkiyah", verses: 5 },
+            { no: 112, arabic: "سُورَةُ الْإِخْلَاصِ", latin: "Al-Ikhlas", meaning: "Keikhlasan", type: "Makkiyah", verses: 4 },
+            { no: 113, arabic: "سُورَةُ الْفَلَقِ", latin: "Al-Falaq", meaning: "Waktu Subuh", type: "Makkiyah", verses: 5 },
+            { no: 114, arabic: "سُورَةُ النَّاسِ", latin: "An-Nas", meaning: "Manusia", type: "Makkiyah", verses: 6 }
+        ];
+
+        let filteredSurahs = [...surahs];
+        let currentSection = 'all';
+        
+        // Quiz variables
+        let currentQuizIndex = 0;
+        let quizQuestions = [];
+        let correctAnswers = 0;
+        let wrongAnswers = 0;
+        let totalQuestions = 0;
+        let selectedAnswer = null;
+        
+        // Flashcard variables
+        let currentFlashcardIndex = 0;
+        let flashcardData = [...surahs];
+        let isFlashcardFlipped = false;
+        
+        // Order practice variables
+        let currentSequenceIndex = 0;
+        let autoPlayInterval = null;
+        let isAutoPlaying = false;
+        let orderQuizIndex = 0;
+        let orderCorrectAnswers = 0;
+        let orderWrongAnswers = 0;
+        let orderTotalQuestions = 0;
+        let orderSelectedAnswer = null;
+        let currentOrderMode = 'sequence';
+
+        function showSection(section) {
+            // Hide all sections
+            document.getElementById('allSurahsSection').classList.add('hidden');
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('flashcardSection').classList.add('hidden');
+            document.getElementById('orderSection').classList.add('hidden');
+            
+            // Stop auto play if active
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+                autoPlayInterval = null;
+                isAutoPlaying = false;
+                document.getElementById('autoPlayBtn').innerHTML = '▶️ Auto Play';
+            }
+            
+            // Reset all button styles
+            document.getElementById('showAllBtn').className = 'px-6 py-3 bg-gray-400 hover:bg-gray-500 text-white rounded-lg font-semibold transition-colors';
+            document.getElementById('showQuizBtn').className = 'px-6 py-3 bg-gray-400 hover:bg-gray-500 text-white rounded-lg font-semibold transition-colors';
+            document.getElementById('showFlashcardBtn').className = 'px-6 py-3 bg-gray-400 hover:bg-gray-500 text-white rounded-lg font-semibold transition-colors';
+            document.getElementById('showOrderBtn').className = 'px-6 py-3 bg-gray-400 hover:bg-gray-500 text-white rounded-lg font-semibold transition-colors';
+            
+            currentSection = section;
+            
+            if (section === 'all') {
+                document.getElementById('allSurahsSection').classList.remove('hidden');
+                document.getElementById('showAllBtn').className = 'px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-semibold transition-colors';
+                renderSurahs(filteredSurahs);
+            } else if (section === 'quiz') {
+                document.getElementById('quizSection').classList.remove('hidden');
+                document.getElementById('showQuizBtn').className = 'px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-colors';
+                initQuiz();
+            } else if (section === 'flashcard') {
+                document.getElementById('flashcardSection').classList.remove('hidden');
+                document.getElementById('showFlashcardBtn').className = 'px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold transition-colors';
+                initFlashcard();
+            } else if (section === 'order') {
+                document.getElementById('orderSection').classList.remove('hidden');
+                document.getElementById('showOrderBtn').className = 'px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-lg font-semibold transition-colors';
+                initOrderPractice();
+            }
+        }
+
+        function renderSurahs(surahList) {
+            const grid = document.getElementById('surahsGrid');
+            const noResults = document.getElementById('noResults');
+            
+            if (surahList.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+            
+            noResults.classList.add('hidden');
+            
+            grid.innerHTML = surahList.map(surah => `
+                <div class="bg-white rounded-xl shadow-md card-hover p-6 border border-gray-100">
+                    <div class="text-center">
+                        <div class="text-sm font-semibold text-emerald-600 mb-2">${surah.no}</div>
+                        <div class="arabic-text text-3xl font-bold text-gray-800 mb-3">${surah.arabic}</div>
+                        <div class="text-lg font-semibold text-gray-700 mb-2">${surah.latin}</div>
+                        <div class="text-gray-600 text-sm mb-2">${surah.meaning}</div>
+                        <div class="text-xs text-gray-500">${surah.type} • ${surah.verses} ayat</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateResultCount(count) {
+            const resultCount = document.getElementById('resultCount');
+            if (count === surahs.length) {
+                resultCount.textContent = `Menampilkan ${count} surah`;
+            } else {
+                resultCount.textContent = `Ditemukan ${count} dari 114 surah`;
+            }
+        }
+
+        function filterSurahs(searchTerm) {
+            const term = searchTerm.toLowerCase().trim();
+            
+            if (!term) {
+                filteredSurahs = [...surahs];
+            } else {
+                filteredSurahs = surahs.filter(surah => 
+                    surah.arabic.includes(term) ||
+                    surah.latin.toLowerCase().includes(term) ||
+                    surah.meaning.toLowerCase().includes(term) ||
+                    surah.type.toLowerCase().includes(term)
+                );
+            }
+            
+            renderSurahs(filteredSurahs);
+            updateResultCount(filteredSurahs.length);
+        }
+
+        // Quiz functions
+        function initQuiz() {
+            generateQuizQuestions();
+            currentQuizIndex = 0;
+            correctAnswers = 0;
+            wrongAnswers = 0;
+            totalQuestions = 0;
+            selectedAnswer = null;
+            updateQuizStats();
+            showQuizQuestion();
+        }
+
+        function generateQuizQuestions() {
+            quizQuestions = [...surahs].sort(() => Math.random() - 0.5);
+        }
+
+        function showQuizQuestion() {
+            if (currentQuizIndex >= quizQuestions.length) {
+                currentQuizIndex = 0;
+                generateQuizQuestions();
+            }
+
+            const currentQuestion = quizQuestions[currentQuizIndex];
+            const questionTypes = ['arabic-to-meaning', 'latin-to-meaning', 'meaning-to-arabic', 'number-to-name'];
+            const questionType = questionTypes[Math.floor(Math.random() * questionTypes.length)];
+
+            let questionText, correctAnswer, options;
+
+            if (questionType === 'arabic-to-meaning') {
+                questionText = `Apa arti dari ${currentQuestion.arabic}?`;
+                correctAnswer = currentQuestion.meaning;
+                options = generateOptions(currentQuestion.meaning, 'meaning');
+            } else if (questionType === 'latin-to-meaning') {
+                questionText = `Apa arti dari ${currentQuestion.latin}?`;
+                correctAnswer = currentQuestion.meaning;
+                options = generateOptions(currentQuestion.meaning, 'meaning');
+            } else if (questionType === 'meaning-to-arabic') {
+                questionText = `Surah yang artinya "${currentQuestion.meaning}" adalah?`;
+                correctAnswer = currentQuestion.arabic;
+                options = generateOptions(currentQuestion.arabic, 'arabic');
+            } else {
+                questionText = `Apa nama surah urutan ke-${currentQuestion.no}?`;
+                correctAnswer = currentQuestion.latin;
+                options = generateOptions(currentQuestion.latin, 'latin');
+            }
+
+            document.getElementById('questionNumber').textContent = `Pertanyaan ${totalQuestions + 1}`;
+            document.getElementById('questionText').textContent = questionText;
+
+            const optionsContainer = document.getElementById('quizOptions');
+            optionsContainer.innerHTML = options.map((option, index) => `
+                <button class="quiz-option px-4 py-3 bg-white border-2 border-gray-200 rounded-lg hover:border-blue-300 hover:bg-blue-50 transition-colors text-left" 
+                        data-answer="${option}" data-correct="${option === correctAnswer}">
+                    ${option}
+                </button>
+            `).join('');
+
+            // Add click listeners to options
+            document.querySelectorAll('.quiz-option').forEach(btn => {
+                btn.style.pointerEvents = 'auto';
+                btn.addEventListener('click', selectQuizAnswer);
+            });
+
+            selectedAnswer = null;
+            document.getElementById('nextQuizBtn').disabled = true;
+        }
+
+        function generateOptions(correctAnswer, type) {
+            const options = [correctAnswer];
+            let pool;
+            
+            if (type === 'meaning') {
+                pool = surahs.map(s => s.meaning);
+            } else if (type === 'arabic') {
+                pool = surahs.map(s => s.arabic);
+            } else {
+                pool = surahs.map(s => s.latin);
+            }
+            
+            while (options.length < 4) {
+                const randomOption = pool[Math.floor(Math.random() * pool.length)];
+                if (!options.includes(randomOption)) {
+                    options.push(randomOption);
+                }
+            }
+            
+            return options.sort(() => Math.random() - 0.5);
+        }
+
+        function selectQuizAnswer(e) {
+            if (selectedAnswer) return;
+
+            selectedAnswer = e.target.dataset.answer;
+            const isCorrect = e.target.dataset.correct === 'true';
+
+            // Update button styles
+            document.querySelectorAll('.quiz-option').forEach(btn => {
+                btn.classList.remove('hover:border-blue-300', 'hover:bg-blue-50');
+                btn.style.pointerEvents = 'none';
+                
+                if (btn.dataset.correct === 'true') {
+                    btn.classList.add('border-green-500', 'bg-green-100', 'text-green-800');
+                    btn.innerHTML = '✓ ' + btn.textContent;
+                } else if (btn === e.target && !isCorrect) {
+                    btn.classList.add('border-red-500', 'bg-red-100', 'text-red-800');
+                    btn.innerHTML = '✗ ' + btn.textContent;
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            if (isCorrect) {
+                correctAnswers++;
+            } else {
+                wrongAnswers++;
+            }
+
+            totalQuestions++;
+            updateQuizStats();
+            document.getElementById('nextQuizBtn').disabled = false;
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIndex++;
+            showQuizQuestion();
+        }
+
+        function updateQuizStats() {
+            document.getElementById('correctCount').textContent = correctAnswers;
+            document.getElementById('wrongCount').textContent = wrongAnswers;
+            document.getElementById('totalQuestions').textContent = totalQuestions;
+        }
+
+        // Flashcard functions
+        function initFlashcard() {
+            currentFlashcardIndex = 0;
+            isFlashcardFlipped = false;
+            showFlashcard();
+        }
+
+        function showFlashcard() {
+            const current = flashcardData[currentFlashcardIndex];
+            const progress = document.getElementById('flashcardProgress');
+            const content = document.getElementById('flashcardContent');
+            const flashcard = document.getElementById('flashcard');
+
+            progress.textContent = `${currentFlashcardIndex + 1} dari ${flashcardData.length}`;
+
+            if (isFlashcardFlipped) {
+                content.innerHTML = `
+                    <div class="text-2xl font-semibold mb-2">${current.latin}</div>
+                    <div class="text-lg mb-2">${current.meaning}</div>
+                    <div class="text-sm opacity-75">${current.type} • ${current.verses} ayat</div>
+                `;
+                flashcard.classList.remove('from-purple-500', 'to-indigo-600');
+                flashcard.classList.add('from-emerald-500', 'to-teal-600');
+            } else {
+                content.innerHTML = `
+                    <div class="arabic-text">${current.arabic}</div>
+                    <div class="mt-4 text-sm opacity-75">Klik untuk melihat jawaban</div>
+                `;
+                flashcard.classList.remove('from-emerald-500', 'to-teal-600');
+                flashcard.classList.add('from-purple-500', 'to-indigo-600');
+            }
+        }
+
+        function flipFlashcard() {
+            isFlashcardFlipped = !isFlashcardFlipped;
+            showFlashcard();
+        }
+
+        function nextFlashcard() {
+            currentFlashcardIndex = (currentFlashcardIndex + 1) % flashcardData.length;
+            isFlashcardFlipped = false;
+            showFlashcard();
+        }
+
+        function prevFlashcard() {
+            currentFlashcardIndex = currentFlashcardIndex === 0 ? flashcardData.length - 1 : currentFlashcardIndex - 1;
+            isFlashcardFlipped = false;
+            showFlashcard();
+        }
+
+        function shuffleFlashcards() {
+            flashcardData = [...surahs].sort(() => Math.random() - 0.5);
+            currentFlashcardIndex = 0;
+            isFlashcardFlipped = false;
+            showFlashcard();
+        }
+
+        // Order practice functions
+        function initOrderPractice() {
+            currentSequenceIndex = 0;
+            currentOrderMode = 'sequence';
+            showOrderMode('sequence');
+            showSequence();
+        }
+
+        function showOrderMode(mode) {
+            currentOrderMode = mode;
+            
+            // Update mode buttons
+            if (mode === 'sequence') {
+                document.getElementById('orderModeSequence').className = 'px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg font-semibold transition-colors';
+                document.getElementById('orderModeQuiz').className = 'px-4 py-2 bg-gray-400 hover:bg-gray-500 text-white rounded-lg font-semibold transition-colors';
+                document.getElementById('sequentialMode').classList.remove('hidden');
+                document.getElementById('orderQuizMode').classList.add('hidden');
+            } else {
+                document.getElementById('orderModeSequence').className = 'px-4 py-2 bg-gray-400 hover:bg-gray-500 text-white rounded-lg font-semibold transition-colors';
+                document.getElementById('orderModeQuiz').className = 'px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg font-semibold transition-colors';
+                document.getElementById('sequentialMode').classList.add('hidden');
+                document.getElementById('orderQuizMode').classList.remove('hidden');
+                initOrderQuiz();
+            }
+        }
+
+        function showSequence() {
+            const current = surahs[currentSequenceIndex];
+            
+            document.getElementById('sequenceProgress').textContent = `${currentSequenceIndex + 1} dari 114`;
+            document.getElementById('sequenceNumber').textContent = current.no;
+            document.getElementById('sequenceArabic').textContent = current.arabic;
+            document.getElementById('sequenceLatin').textContent = current.latin;
+            document.getElementById('sequenceMeaning').textContent = current.meaning;
+            document.getElementById('sequenceInfo').textContent = `${current.type} • ${current.verses} ayat`;
+        }
+
+        function nextSequence() {
+            currentSequenceIndex = (currentSequenceIndex + 1) % surahs.length;
+            showSequence();
+        }
+
+        function prevSequence() {
+            currentSequenceIndex = currentSequenceIndex === 0 ? surahs.length - 1 : currentSequenceIndex - 1;
+            showSequence();
+        }
+
+        function toggleAutoPlay() {
+            if (isAutoPlaying) {
+                clearInterval(autoPlayInterval);
+                autoPlayInterval = null;
+                isAutoPlaying = false;
+                document.getElementById('autoPlayBtn').innerHTML = '▶️ Auto Play';
+            } else {
+                autoPlayInterval = setInterval(() => {
+                    nextSequence();
+                }, 3000);
+                isAutoPlaying = true;
+                document.getElementById('autoPlayBtn').innerHTML = '⏸️ Pause';
+            }
+        }
+
+        // Order Quiz functions
+        function initOrderQuiz() {
+            orderQuizIndex = 0;
+            orderCorrectAnswers = 0;
+            orderWrongAnswers = 0;
+            orderTotalQuestions = 0;
+            orderSelectedAnswer = null;
+            updateOrderQuizStats();
+            showOrderQuizQuestion();
+        }
+
+        function showOrderQuizQuestion() {
+            const questionTypes = ['number-to-name', 'name-to-number'];
+            const questionType = questionTypes[Math.floor(Math.random() * questionTypes.length)];
+            const randomIndex = Math.floor(Math.random() * surahs.length);
+            const currentQuestion = surahs[randomIndex];
+
+            let questionText, correctAnswer, options;
+
+            if (questionType === 'number-to-name') {
+                questionText = `Apa nama surah urutan ke-${currentQuestion.no}?`;
+                correctAnswer = `${currentQuestion.arabic} (${currentQuestion.latin})`;
+                options = generateOrderOptions(correctAnswer, 'name', currentQuestion.no);
+            } else {
+                questionText = `${currentQuestion.arabic} (${currentQuestion.latin}) adalah surah urutan ke berapa?`;
+                correctAnswer = currentQuestion.no.toString();
+                options = generateOrderOptions(correctAnswer, 'number', currentQuestion.no);
+            }
+
+            document.getElementById('orderQuestionNumber').textContent = `Pertanyaan ${orderTotalQuestions + 1}`;
+            document.getElementById('orderQuestionText').textContent = questionText;
+
+            const optionsContainer = document.getElementById('orderQuizOptions');
+            optionsContainer.innerHTML = options.map((option, index) => `
+                <button class="order-quiz-option px-4 py-3 bg-white border-2 border-gray-200 rounded-lg hover:border-orange-300 hover:bg-orange-50 transition-colors text-left" 
+                        data-answer="${option}" data-correct="${option === correctAnswer}">
+                    ${option}
+                </button>
+            `).join('');
+
+            // Add click listeners to options
+            document.querySelectorAll('.order-quiz-option').forEach(btn => {
+                btn.style.pointerEvents = 'auto';
+                btn.addEventListener('click', selectOrderQuizAnswer);
+            });
+
+            orderSelectedAnswer = null;
+            document.getElementById('nextOrderQuizBtn').disabled = true;
+        }
+
+        function generateOrderOptions(correctAnswer, type, correctNumber) {
+            const options = [correctAnswer];
+            
+            if (type === 'name') {
+                while (options.length < 4) {
+                    const randomIndex = Math.floor(Math.random() * surahs.length);
+                    const randomOption = `${surahs[randomIndex].arabic} (${surahs[randomIndex].latin})`;
+                    if (!options.includes(randomOption)) {
+                        options.push(randomOption);
+                    }
+                }
+            } else {
+                while (options.length < 4) {
+                    const randomNumber = Math.floor(Math.random() * 114) + 1;
+                    const randomOption = randomNumber.toString();
+                    if (!options.includes(randomOption) && randomNumber !== correctNumber) {
+                        options.push(randomOption);
+                    }
+                }
+            }
+            
+            return options.sort(() => Math.random() - 0.5);
+        }
+
+        function selectOrderQuizAnswer(e) {
+            if (orderSelectedAnswer) return;
+
+            orderSelectedAnswer = e.target.dataset.answer;
+            const isCorrect = e.target.dataset.correct === 'true';
+
+            // Update button styles
+            document.querySelectorAll('.order-quiz-option').forEach(btn => {
+                btn.classList.remove('hover:border-orange-300', 'hover:bg-orange-50');
+                btn.style.pointerEvents = 'none';
+                
+                if (btn.dataset.correct === 'true') {
+                    btn.classList.add('border-green-500', 'bg-green-100', 'text-green-800');
+                    btn.innerHTML = '✓ ' + btn.textContent;
+                } else if (btn === e.target && !isCorrect) {
+                    btn.classList.add('border-red-500', 'bg-red-100', 'text-red-800');
+                    btn.innerHTML = '✗ ' + btn.textContent;
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            if (isCorrect) {
+                orderCorrectAnswers++;
+            } else {
+                orderWrongAnswers++;
+            }
+
+            orderTotalQuestions++;
+            updateOrderQuizStats();
+            document.getElementById('nextOrderQuizBtn').disabled = false;
+        }
+
+        function nextOrderQuizQuestion() {
+            showOrderQuizQuestion();
+        }
+
+        function updateOrderQuizStats() {
+            document.getElementById('orderCorrectCount').textContent = orderCorrectAnswers;
+            document.getElementById('orderWrongCount').textContent = orderWrongAnswers;
+            document.getElementById('orderTotalQuestions').textContent = orderTotalQuestions;
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            filterSurahs(e.target.value);
+        });
+
+        document.getElementById('clearSearch').addEventListener('click', () => {
+            document.getElementById('searchInput').value = '';
+            filterSurahs('');
+        });
+
+        // Navigation event listeners
+        document.getElementById('showAllBtn').addEventListener('click', () => showSection('all'));
+        document.getElementById('showQuizBtn').addEventListener('click', () => showSection('quiz'));
+        document.getElementById('showFlashcardBtn').addEventListener('click', () => showSection('flashcard'));
+        document.getElementById('showOrderBtn').addEventListener('click', () => showSection('order'));
+
+        // Quiz event listeners
+        document.getElementById('nextQuizBtn').addEventListener('click', nextQuizQuestion);
+        document.getElementById('resetQuizBtn').addEventListener('click', initQuiz);
+
+        // Flashcard event listeners
+        document.getElementById('flashcard').addEventListener('click', flipFlashcard);
+        document.getElementById('nextFlashcardBtn').addEventListener('click', nextFlashcard);
+        document.getElementById('prevFlashcardBtn').addEventListener('click', prevFlashcard);
+        document.getElementById('shuffleFlashcardBtn').addEventListener('click', shuffleFlashcards);
+
+        // Order practice event listeners
+        document.getElementById('orderModeSequence').addEventListener('click', () => showOrderMode('sequence'));
+        document.getElementById('orderModeQuiz').addEventListener('click', () => showOrderMode('quiz'));
+        document.getElementById('nextSequenceBtn').addEventListener('click', nextSequence);
+        document.getElementById('prevSequenceBtn').addEventListener('click', prevSequence);
+        document.getElementById('autoPlayBtn').addEventListener('click', toggleAutoPlay);
+        document.getElementById('nextOrderQuizBtn').addEventListener('click', nextOrderQuizQuestion);
+        document.getElementById('resetOrderQuizBtn').addEventListener('click', initOrderQuiz);
+
+        // Initial render
+        renderSurahs(surahs);
+        updateResultCount(surahs.length);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97593234039e1f6e',t:'MTc1NjI3MjgyNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
